@@ -1,0 +1,6 @@
+{
+  "name": "Sonic vs Sonic.exe: Último Superviviente",
+  "description": "Juego de supervivencia LMS (Last Man Standing) 2D de Sonic contra Sonic.exe con habilidades de superviviente, barras de vida y enfriamientos en tiempo real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

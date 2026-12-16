@@ -1,0 +1,44 @@
+name: Crear APK del Juego
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar archivos
+        uses: actions/checkout@v4
+
+      - name: Instalar Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Instalar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Construir el juego
+        run: |
+          bun install
+          bun run build
+
+      - name: Preparar Android
+        run: |
+          bun add @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "MiJuego" "com.jhoseph.juego" --web-dir=dist
+          npx cap add android
+          npx cap sync
+
+      - name: Crear APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MiJuego-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
